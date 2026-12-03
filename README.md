@@ -32,9 +32,11 @@ publishes the standard. The AVIF 1.2.0 specification carries the notice
 Run `rpnimgstacker --version` to see the installed version. In a source
 checkout, the version is also listed in [pyproject.toml](pyproject.toml).
 
-See [INSTALL](INSTALL) for setup, testing, and source archives. See the
-[FAQ](FAQ.md) for examples or run `rpnimgstacker --help-with-stack` for the
-operation reference. [NEWS](NEWS) lists user-visible changes.
+See [INSTALL](INSTALL) for setup, testing, and source archives, and
+[FAQ.md](FAQ.md) for usage examples. The Gherkin feature files in
+[doc/](doc/) describe expected behavior. Run
+`rpnimgstacker --help-with-stack` for the operation reference.
+[NEWS](NEWS) lists user-visible changes.
 A repository checkout includes an example AVIF in `input/`. The script
 `reconstructnpz.py` rebuilds grayscale PNGs from archives in `output/`.
 

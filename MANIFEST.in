@@ -1,2 +1,2 @@
 include COPYING EXAMPLES.md FAQ.md INSTALL NEWS Makefile
-include *.feature test_image_processing.py
+include doc/*.feature test_image_processing.py
