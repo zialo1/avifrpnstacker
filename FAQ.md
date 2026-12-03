@@ -1,5 +1,8 @@
 # rpnimgstacker FAQ
 
+## What is the name of the repository. Was is the python program doing?
+The repository is called avifrpnstacker. The program is called rpnimgstacker.py. rpn stands for reverse polish notation. Its the way the stack is programmed. The program is a kind of image calculator, that works in batches. It works internally with the y u v planes of the avif file format. 
+
 ## What do I need to run it?
 
 Use Python 3.15 or later, NumPy, Pillow, and the libavif tools `avifenc`
@@ -302,3 +305,5 @@ make check
 ```
 
 `make test` is an alias for `make check`.
+
+
