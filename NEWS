@@ -1,0 +1,18 @@
+rpnimgstacker user-visible changes
+
+0.0.3 (2026-12-03)
+
+* Use --verbose to see the stack and --dryrun to preview without output.
+* The invert stack command makes a negative of the selected channels.
+* The project now uses the Python License 2.0.1 (Python-2.0.1).
+
+* The command's version output includes copyright and license details.
+  Help links to the project home and bug tracker. File errors identify
+  the program and the file.
+* The operation stack supports file counters, formatted labels, drawing,
+  color palette extraction and matching, and Fourier views. JPEG output
+  accepts an integer quality setting from 1 through 100.
+* The reconstruction script can be imported without processing output
+  files. Running it directly still rebuilds PNGs from output/*.npz.
+* Source archives install a rpnimgstacker command in the Python
+  environment.

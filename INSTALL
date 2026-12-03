@@ -1,0 +1,29 @@
+Installing rpnimgstacker
+
+Requirements
+
+  Use Python 3.15 or later. Install libavif's avifenc and avifdec tools
+  and make them available on PATH. The Python installer resolves NumPy
+  and Pillow from the dependencies in pyproject.toml.
+
+Install from source or a source archive
+
+  Create an isolated environment and run these commands from the source
+  directory:
+
+      python3 -m venv .venv
+      .venv/bin/python -m pip install .
+      .venv/bin/rpnimgstacker --version
+
+  To install a source archive, pass its .tar.gz path to pip in place of
+  the dot. The rpnimgstacker command is available in the environment's
+  bin directory.
+
+Test and package a checkout
+
+  After installing the dependencies, run make check. The test runner uses
+  .venv/bin/python if present. Set PYTHON to choose a different interpreter.
+
+  With uv available, run make dist to build the source archive using the
+  same Python package metadata. The archive goes to dist/ by default.
+  Set DISTDIR to choose another directory.
