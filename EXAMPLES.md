@@ -1,14 +1,11 @@
 # More Examples
-
-- [Rotate a text label](README.md#label-each-image-with-hello-world-rotated-45)
-- [Label images with a counter](README.md#label-each-image-with-a-counter)
-- [Draw a nine-pointed star](README.md#draw-a-nine-pointed-star)
-- [Average a batch](README.md#average-a-batch-of-images)
 - [Process a single PNG](#process-png-images)
 - [Read and write PNG files](#read-and-write-png-files)
 - [Subtract minimum luminance](#subtract-the-minimum-luminance-from-each-image)
 - [Apply a Laplacian kernel](#apply-a-laplacian-kernel)
 - [Compress luminance with SVD](#compress-luminance-with-svd)
+
+There are also examples in the [README](README.md#examples).
 
 ## Process PNG images
 
