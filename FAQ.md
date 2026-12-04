@@ -154,7 +154,8 @@ python rpnimgstacker.py --input input --output output \
   'write(png)' 'axis("Time (s)","Height (m)")' 'crosshair(2)'
 ```
 
-To take the labels from the value stack, use `'axis()' '"Time (s)"' '"Height (m)"'`. The X label is popped first.
+Use bare `axis` to pop the X label first and the Y label second. For example,
+`axis '"Time (s)"' '"Height (m)"'` uses the two quoted strings as axis labels.
 
 ## How do I set a label's text, size, and position?
 

@@ -14,7 +14,7 @@ import sys
 from tempfile import TemporaryDirectory
 from typing import BinaryIO
 
-__version__ = ("0.0.3", "2026-12-03")
+__version__ = ("0.1.0", "2026-12-04")
 
 
 def run_codec(*args: str | Path) -> str:

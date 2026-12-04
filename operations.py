@@ -20,7 +20,7 @@ from tempfile import TemporaryDirectory
 from avif_image import AvifImage, y4m_layout
 from color_palette import MATRIX_WEIGHTS, image_profile, match_palette, read_palette
 
-__version__ = ("0.0.3", "2026-12-03")
+__version__ = ("0.1.0", "2026-12-04")
 
 
 class IMOP:
@@ -1318,11 +1318,6 @@ class IMOPSTACK:
 
     Values and arithmetic
       42, -3.5              Push a number onto the value stack.
-      {center}              Push the current image center as an (x,y) tuple.
-                            Combine horizontal left/center/right with
-                            vertical top/center/bottom in either order,
-                            e.g. {centerleft} or {rightbottom}. Edge
-                            positions are inset by 10% of that dimension.
       {number}              Push the current file's one-based position in
                             the sorted list of matching inputs.
       {total}, {count}      Push the total number of matching input files.
@@ -1382,6 +1377,16 @@ class IMOPSTACK:
                             The kernel repeats edge samples and uses the
                             weights as supplied.
 
+    Focus positions
+      These commands push an (x,y) tuple for the current image. Bare setfocus
+      pops the tuple and uses it as the drawing position. Coordinates start
+      at the upper-left pixel. Edge positions sit 10% of the width or height
+      inward from the corresponding outermost pixel, rounded down.
+
+      {topleft} {topcenter} {topright} {bottomleft} {bottomcenter} {bottomright}
+
+      Example: setfocus '{topright}' pushes the position first, then uses it.
+
     Labels and overlays
       matchtocolorpalette(file)
                             Match selected channels to an extracted palette.
@@ -1395,7 +1400,7 @@ class IMOPSTACK:
       axis("x name","y name")
                             Add labeled axes on black margins at the bottom
                             and left. The Y label is vertical.
-      axis()                Pop the X then Y labels from the stack. Push
+      axis                  Pop the X then Y labels from the stack. Push
                             labels as quoted text, such as '"Time (s)"'.
                             Axis labels use the same font sizing as label().
       setfocus              Pop an (x,y) tuple and use it as the focus.
@@ -1606,11 +1611,10 @@ class IMOPSTACK:
                     )
                 elif token.startswith("crosshair(") and token.endswith(")"):
                     icrosshair.apply(int(token[10:-1]), image, channels)
-                elif token.startswith("axis(") and token.endswith(")"):
-                    argument = token[5:-1].strip()
-                    if argument:
-                        labels = iaxis.parse(argument)
-                    else:
+                elif token == "axis" or (
+                    token.startswith("axis(") and token.endswith(")")
+                ):
+                    if token == "axis":
                         if len(values) < 2:
                             raise ValueError("axis requires two labels on the stack")
                         x_label, y_label = values[-1], values[-2]
@@ -1618,6 +1622,8 @@ class IMOPSTACK:
                             raise ValueError("axis requires two text labels on the stack")
                         del values[-2:]
                         labels = x_label, y_label
+                    else:
+                        labels = iaxis.parse(token[5:-1].strip())
 
                     size = values[-1] if values else None
                     if isinstance(size, isetfontsize):

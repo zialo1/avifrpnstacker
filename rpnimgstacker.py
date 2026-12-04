@@ -9,6 +9,7 @@
 import argparse
 from dataclasses import dataclass
 from inspect import getdoc
+from itertools import batched
 from pathlib import Path
 import sys
 from time import perf_counter
@@ -18,7 +19,7 @@ from color_palette import save_palette
 from operations import ADD_WRITE_LATER, BatchSum, IMOPSTACK
 from operations import channel_statistics, ifontcolor
 
-__version__ = ("0.0.3", "2026-12-03")
+__version__ = ("0.1.0", "2026-12-04")
 
 PROGRAM_NAME = "rpnimgstacker"
 PROJECT_URL = "https://github.com/zialo1/imgrpnstacker"
@@ -212,10 +213,20 @@ class StackHelpAction(argparse.Action):
     def __call__(self, parser, namespace, values, option_string=None):
         print(getdoc(IMOPSTACK))
         print("\nNamed colors for fontcolor(color)")
-        print("  (millerhue) marks hues from Edith Jeanblanc Miller (1902–1972).")
-        for name in ifontcolor.names():
-            marker = " (millerhue)" if name in ifontcolor.miller_hues else ""
-            print(f"  {name}{marker}")
+        other_colors = [
+            name for name in ifontcolor.names() if name not in ifontcolor.miller_hues
+        ]
+        print("  " + ", ".join(other_colors))
+        print(
+            "  Additional hues based on the color system of Edith Jeanblanc "
+            "Miller (1902–1972), with RGB values in parentheses."
+        )
+        hues = (
+            f"{name} ({red},{green},{blue})"
+            for name, (red, green, blue) in ifontcolor.miller_hues.items()
+        )
+        for group in batched(hues, 3):
+            print("  millerhue: " + ", ".join(group))
         parser.exit()
 
 
@@ -265,7 +276,14 @@ class CLIHandler:
                 "<https://spdx.org/licenses/Python-2.0.1.html>\n"
                 "You are free to change and redistribute this software.\n"
                 "There is no warranty, to the extent permitted by law.\n"
-                f"Released {released_on}"
+                f"Released {released_on}\n\n"
+                "Codec license references\n"
+                "  AVIF (libavif) "
+                "<https://github.com/AOMediaCodec/libavif/blob/main/LICENSE>\n"
+                "  PNG (libpng) "
+                "<https://github.com/pnggroup/libpng/blob/libpng18/LICENSE.md>\n"
+                "  JPEG (libjpeg-turbo) "
+                "<https://github.com/libjpeg-turbo/libjpeg-turbo/blob/main/LICENSE.md>"
             ),
         )
         parser.add_argument(

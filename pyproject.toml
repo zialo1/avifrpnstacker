@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rpnimgstacker"
-version = "0.0.3"
+version = "0.1.0"
 description = "CLI Tool for AVIF Image Files. Batchprocessor. Beta Version"
 readme = "README.md"
 license = "Python-2.0.1"

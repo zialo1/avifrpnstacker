@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 from avif_image import AvifImage, run_codec
 
-__version__ = ("0.0.3", "2026-12-03")
+__version__ = ("0.1.0", "2026-12-04")
 
 MATRIX_WEIGHTS = {
     "1": (.2126, .0722),   # BT.709

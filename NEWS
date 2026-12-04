@@ -1,5 +1,11 @@
 rpnimgstacker user-visible changes
 
+0.1.0 (2026-12-04)
+
+* PNG works in single-file and folder modes through the AVIF working format.
+* Bare axis pops the X and Y labels from the stack.
+* Stack help lists focus positions and RGB values for the Miller hues.
+
 0.0.3 (2026-12-03)
 
 * Use --verbose to see the stack and --dryrun to preview without output.

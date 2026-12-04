@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-__version__ = ("0.0.3", "2026-12-03")
+__version__ = ("0.1.0", "2026-12-04")
 
 
 def main() -> int:

@@ -20,7 +20,7 @@ import unittest
 
 from avif_image import AvifImage
 
-__version__ = ("0.0.3", "2026-12-03")
+__version__ = ("0.1.0", "2026-12-04")
 
 
 PROJECT = Path(__file__).resolve().parent
@@ -100,22 +100,32 @@ class SamplePackingTests(unittest.TestCase):
 
 class StackHelpTests(unittest.TestCase):
     def test_stack_help_lists_every_named_color(self):
+        import re
+
+        from operations import ifontcolor
+
         result = subprocess.run(
             [sys.executable, "-B", PROJECT / "rpnimgstacker.py",
              "--help-with-stack"],
             check=True, capture_output=True, text=True,
         )
         _, listing = result.stdout.split("Named colors for fontcolor(color)\n")
-        attribution, *names = map(str.strip, listing.splitlines())
-        self.assertIn("Edith Jeanblanc Miller (1902–1972)", attribution)
-        self.assertEqual(names, [
-            "black", "blue (millerhue)", "blue-green (millerhue)", "brown",
-            "coal", "cyan", "green (millerhue)", "magenta", "navy", "olive",
-            "purple (millerhue)", "red (millerhue)", "red-orange (millerhue)",
-            "red-purple (millerhue)", "silver", "turquoise (millerhue)",
-            "violet", "white", "yellow (millerhue)", "yellow-green (millerhue)",
-            "yellow-orange (millerhue)",
+        other_colors, attribution, *hue_rows = map(str.strip, listing.splitlines())
+        self.assertEqual(other_colors.split(", "), [
+            "black", "brown", "coal", "cyan", "magenta", "navy", "olive", "silver",
+            "violet", "white",
         ])
+        self.assertIn("Edith Jeanblanc Miller (1902–1972)", attribution)
+        self.assertEqual(len(hue_rows), 4)
+        hues = {}
+        for row, expected_count in zip(hue_rows, (3, 3, 3, 2), strict=True):
+            self.assertTrue(row.startswith("millerhue: "))
+            entries = re.findall(r"([a-z-]+) \((\d+),(\d+),(\d+)\)", row)
+            self.assertEqual(len(entries), expected_count)
+            for name, red, green, blue in entries:
+                self.assertNotIn(name, hues)
+                hues[name] = tuple(map(int, (red, green, blue)))
+        self.assertEqual(hues, ifontcolor.miller_hues)
 
     def test_setfocus_uses_current_image_center_and_consumes_the_tuple(self):
         from unittest.mock import patch
@@ -636,7 +646,7 @@ class ImageProcessingFeatureTests(unittest.TestCase):
         path = self.outputs / "axis.png"
         with Image.open(path) as output:
             inline = output.convert("L")
-        self.run_stack('"Height"', '"Time, s"', "axis()", "write(png)")
+        self.run_stack('"Height"', '"Time, s"', "axis", "write(png)")
         with Image.open(path) as output:
             self.assertEqual(output.convert("L").tobytes(), inline.tobytes())
 

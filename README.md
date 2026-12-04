@@ -92,6 +92,7 @@ Project home page: https://github.com/zialo1/imgrpnstacker
 - [Label images with a counter](#label-each-image-with-a-counter)
 - [Draw a nine-pointed star](#draw-a-nine-pointed-star)
 - [Average a batch](#average-a-batch-of-images)
+- [Add labeled axes](#add-labeled-axes)
 - [More examples](EXAMPLES.md)
 - [View the complete stack help](#view-the-complete-stack-help)
 
@@ -122,6 +123,19 @@ Stack (execution order)
   crop
   write
 ```
+
+In this example, `{center}` pushes the center of the rotated image.
+Bare `setfocus` takes that coordinate pair as the starting point for the
+label. Use any of these positions in place of `{center}`.
+
+| Position | Left | Center | Right |
+| --- | --- | --- | --- |
+| Top | `{lefttop}`, `{topleft}` | `{centertop}`, `{topcenter}` | `{righttop}`, `{topright}` |
+| Center | `{leftcenter}`, `{centerleft}` | `{center}`, `{centercenter}` | `{rightcenter}`, `{centerright}` |
+| Bottom | `{leftbottom}`, `{bottomleft}` | `{centerbottom}`, `{bottomcenter}` | `{rightbottom}`, `{bottomright}` |
+
+The edge positions are inset by 10% of the current width or height,
+rounded down to whole pixels.
 
 ### Label each image with a counter
 
@@ -166,6 +180,17 @@ python rpnimgstacker.py --input input --output output \
 `[add:writelater]` sums the batch, then `div` divides the sum by the input
 count. The output takes the last contributing image's filename.
 
+### Add labeled axes
+
+Push the two labels as quoted text. Bare `axis` pops the X label first
+and the Y label second, then draws the axes below and to the left of the
+image.
+
+```sh
+./rpnimgstacker.py --input input --output output \
+  'write(png)' axis '"Time (s)"' '"Height (m)"'
+```
+
 ### View the complete stack help
 
 Run this command for the operation syntax and accepted color names.
@@ -195,11 +220,6 @@ Channels
 
 Values and arithmetic
   42, -3.5              Push a number onto the value stack.
-  {center}              Push the current image center as an (x,y) tuple.
-                        Combine horizontal left/center/right with
-                        vertical top/center/bottom in either order,
-                        e.g. {centerleft} or {rightbottom}. Edge
-                        positions are inset by 10% of that dimension.
   {number}              Push the current file's one-based position in
                         the sorted list of matching inputs.
   {total}, {count}      Push the total number of matching input files.
@@ -259,6 +279,16 @@ Image operations
                         The kernel repeats edge samples and uses the
                         weights as supplied.
 
+Focus positions
+  These commands push an (x,y) tuple for the current image. Bare setfocus
+  pops the tuple and uses it as the drawing position. Coordinates start
+  at the upper-left pixel. Edge positions sit 10% of the width or height
+  inward from the corresponding outermost pixel, rounded down.
+
+  {topleft} {topcenter} {topright} {bottomleft} {bottomcenter} {bottomright}
+
+  Example: setfocus '{topright}' pushes the position first, then uses it.
+
 Labels and overlays
   matchtocolorpalette(file)
                         Match selected channels to an extracted palette.
@@ -272,7 +302,7 @@ Labels and overlays
   axis("x name","y name")
                         Add labeled axes on black margins at the bottom
                         and left. The Y label is vertical.
-  axis()                Pop the X then Y labels from the stack. Push
+  axis                  Pop the X then Y labels from the stack. Push
                         labels as quoted text, such as '"Time (s)"'.
                         Axis labels use the same font sizing as label().
   setfocus              Pop an (x,y) tuple and use it as the focus.
